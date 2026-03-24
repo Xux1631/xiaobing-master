@@ -1,0 +1,89 @@
+/*
+ *  Project      : Polaris Robot 
+ *  
+ *  FilePath     : comm_transmit.c
+ *  Description  : This file is for transmit communication
+ *  LastEditors  : Polaris
+ *  Date         : 2023-01-23 03:18:41
+ *  LastEditTime : 2023-09-22 13:31:40
+ */
+
+
+#include "comm_common.h"
+#include "comm_transmit.h"
+
+#include "stdlib.h"
+#include "sys_dwt.h"
+#include "sys_const.h"
+#include "lib_buff.h"
+#include "periph_hotrc.h"
+
+#include "module_platform.h"
+#include "app_gimbal.h"
+#include "app_gimbal.h"
+
+static uint32_t _send_Remote_data(uint8_t *buff);
+static uint32_t _send_Platform_data(uint8_t *buff);
+static uint32_t _send_Gimbal_data(uint8_t *buff);
+
+
+Comm_SendEntry CommCmd_Send[Const_Comm_Transmit_BUFF_SIZE] = {
+       { _send_Gimbal_data}
+};
+
+ static uint32_t _send_Remote_data(uint8_t *buff) {
+    Remote_DataTypeDef *rc = Remote_GetRemotePtr();
+
+    uint8_t s0 = (uint8_t)rc->s[0];
+    uint8_t s1 = (uint8_t)rc->s[3];
+    buff[0] = s0 | (s1 << 4); 
+    int16_t ch0 = -rc->ch[0];    
+    int16_t ch1 =  rc->ch[1];    
+    int16_t ch2 =  rc->ch[2];    
+    int16_t ch3 = -rc->ch[3];    
+    int16_t ch4 = 0;             
+
+    buff[1] = (uint8_t)(ch0 >> 8);
+    buff[2] = (uint8_t)(ch0);
+    buff[3] = (uint8_t)(ch1 >> 8);
+    buff[4] = (uint8_t)(ch1);
+    buff[5] = (uint8_t)(ch2 >> 8);
+    buff[6] = (uint8_t)(ch2);
+    buff[7] = (uint8_t)(ch3 >> 8);
+    buff[8] = (uint8_t)(ch3);
+    buff[9] = (uint8_t)(ch4 >> 8);
+    buff[10] = (uint8_t)(ch4);
+
+    return 11;
+}
+static uint32_t _send_Platform_data(uint8_t *buff) {
+    
+Platform_DataTypeDef *Platform = Platform_GetPlatformPtr();
+ 
+     float2buff( Platform->fdb.front_pitch_angle, buff);
+     float2buff( Platform->fdb.left_pitch_angle, buff+4);
+     float2buff( Platform->fdb.right_pitch_angle, buff+8);
+     float2buff( Platform->fdb.front_yaw_angle, buff+12);
+     float2buff( Platform->fdb.left_yaw_angle, buff+16);
+     float2buff( Platform->fdb.right_yaw_angle, buff+20);
+     
+    return 24;
+}
+
+static uint32_t _send_Gimbal_data(uint8_t *buff) {
+    
+	Gimbal_TypeDef *gimbal = Gimbal_GetPtr();
+
+    float2buff( gimbal->Yaw_fdb, buff);
+    float2buff( gimbal->Pitch_fdb, buff + 4);
+
+    return 8;
+}
+
+static uint32_t _send_RUNTick_data(uint8_t *buff) {
+    DWT_DataTypeDef* dwt = DWT_GetDWTDataPtr();
+    
+    float2buff(dwt->SysTime.ms_tick, buff);
+    return 4;
+}
+
