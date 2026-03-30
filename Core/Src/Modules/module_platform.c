@@ -286,8 +286,8 @@ void  Platform_Jiefa_Cal(float hit)
 
 	if (finishhit == 0 ){
 		 if(DWT_GetTimeline_s() - start_hit_time  <= 1.0f) {
-			 l_tar +=0.15;
-			 LimitMax (l_tar,0.3);
+			 l_tar +=0.15f;
+			 LimitMax (l_tar,0.3f);
 		   Platform_Set_Target_Pos(0,0,l_tar,0,0,0);
        Platform_Set_OutputState(Platform_fast);
 

@@ -98,14 +98,14 @@ void Remote_RemoteProcess() {
 	
     switch (data->s[3]) {
         case Lever_up: {
-			Platform_Set_ControlMode(Platform_Dianqiu);	
+			Platform_Set_ControlMode(Platform_Jiefa);	
 			Gimbal_StateSet(Gimbal_auto);
 			Chassis_SetControlMode(Chassis_Remote);   
 			Chassis_Set_Speed(Chassis_Run, data->ch[2]/800.0f * 3.0f,-data->ch[3]/800.0f * 3.0f,data->ch[0]/800.0f * 3.0f,50); 
 				break;
         }
         case Lever_middle: {
-						Platform_Set_ControlMode(Platform_Dianqiu);	
+						Platform_Set_ControlMode(Platform_Jiefa);	
 			//Gimbal_StateSet(Gimbal_auto);
 			Chassis_SetControlMode(Chassis_Remote);   
 			Chassis_Set_Speed(Chassis_Run, data->ch[2]/800.0f * 3.0f,-data->ch[3]/800.0f * 3.0f,data->ch[0]/800.0f * 3.0f,50); 

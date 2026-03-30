@@ -94,7 +94,7 @@ const float Const_YawSpdMotorParam[4][5] = {
 };
 
 const float Const_PitchPosMotorParam[4][5] = {
-	{1.2f, 0.01f, 2.0f, 150.0f, 17.0f},//0.8 0.01 0.5 5 17
+	{1.9f, 0.01f, 2.0f, 150.0f, 25.0f},//0.8 0.01 0.5 5 17
 	{0.1f, -1}, {0, 0}, {-1, -1}	
 };
 
